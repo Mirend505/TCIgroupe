@@ -1,0 +1,107 @@
+# TCI GROUP — PHASE 1 : FONDATIONS ET IDENTITÉ VISUELLE
+
+Je souhaite développer le site internet officiel de TCI GROUP – Facility & Hospitality Services.
+
+Slogan : "Excellence in Service, Everywhere."
+
+Le site doit présenter une image professionnelle, moderne, élégante et internationale. L'entreprise intervient dans les domaines de l'hôtellerie, de la restauration et des services d'entrepôt, avec un développement prévu au Luxembourg et en Europe.
+
+## 1. Objectif du projet
+
+Créer une première version complète de site vitrine, sans base de données.
+
+Le site sera disponible en trois langues :
+- Français (FR), langue par défaut.
+- Anglais (EN).
+- Allemand (DE).
+
+Toutes les pages, les menus, les boutons, les formulaires et les messages devront pouvoir être affichés dans les trois langues.
+
+## 2. Technologies
+
+Utiliser principalement :
+- HTML5.
+- CSS3.
+- JavaScript.
+- PHP uniquement si cela est réellement utile.
+
+Ne pas utiliser Laravel pour cette première version.
+Ne pas créer de base de données MySQL.
+Ne pas créer de système d'authentification.
+Ne pas créer de panneau d'administration.
+Ne pas développer de backend complexe.
+
+## 3. Architecture du projet
+
+Proposer une architecture de fichiers claire, professionnelle, modulaire et évolutive.
+
+Prévoir notamment :
+- Un dossier pour les pages.
+- Un dossier pour les feuilles de style.
+- Un dossier pour les scripts JavaScript.
+- Un dossier pour les images et autres ressources.
+- Un système organisé pour les traductions FR, EN et DE.
+- Des composants réutilisables pour l'en-tête, le menu et le pied de page.
+
+Le système de traduction doit être centralisé afin de faciliter les corrections et les ajouts de contenu dans les trois langues.
+
+Prévoir des URL ou une organisation de pages cohérentes pour chaque langue.
+
+## 4. Navigation principale
+
+Le menu doit comporter exactement cinq rubriques :
+
+1. ACCUEIL
+2. À PROPOS
+3. NOS SERVICES
+4. CARRIÈRES
+5. CONTACT
+
+Prévoir également :
+- Le logo TCI GROUP.
+- Un sélecteur de langue FR / EN / DE.
+- Un bouton « DEMANDER UN DEVIS ».
+- Un bouton « VOIR LES OFFRES D'EMPLOI ».
+- Des menus déroulants pour les sous-pages.
+- Un menu mobile moderne.
+- Un pied de page complet.
+
+## 5. Identité visuelle
+
+Créer un design corporate haut de gamme, moderne et élégant.
+
+Le site doit inspirer :
+- Le professionnalisme.
+- La confiance.
+- La qualité de service.
+- La fiabilité.
+- L'excellence.
+- L'ouverture internationale.
+
+Utiliser des photographies professionnelles liées à l'hôtellerie, à la restauration et à la logistique.
+
+Éviter les designs génériques, les interfaces surchargées et les animations excessives.
+
+## 6. Responsive design
+
+Le site doit être parfaitement adapté :
+- Aux ordinateurs.
+- Aux tablettes.
+- Aux smartphones.
+
+La navigation, les images, les textes et les différents composants doivent s'adapter aux écrans.
+
+## 7. Consignes de travail
+
+Pour cette première phase :
+
+1. Analyse ces exigences.
+2. Propose l'architecture complète du projet.
+3. Présente le système de gestion des trois langues.
+4. Propose la structure des composants réutilisables.
+5. Présente une proposition de design et de palette graphique.
+6. Attends ma validation avant de commencer le développement.
+
+Ne commence pas encore à créer toutes les pages. Cette phase concerne les fondations et l'identité visuelle.
+
+Toutes les décisions doivent faciliter l'ajout futur d'une base de données et d'un backend sans reconstruire entièrement le site.

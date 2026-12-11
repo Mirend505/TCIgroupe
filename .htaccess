@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+RewriteRule ^app(?:/|$) - [F,L,NC]
+RewriteRule ^(?:README\.md|\.readme|router\.php)$ - [F,L,NC]
+RewriteRule ^(?:vendor(?:/|$)|composer\.(?:json|lock)$) - [F,L,NC]
+RewriteRule ^assets/.*\.(?:php[0-9]?|phtml|phar)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^ index.php [QSA,L]
