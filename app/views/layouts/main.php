@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= h($pageDescription) ?>">
     <meta name="theme-color" content="#102a43">
-    <link rel="icon" type="image/png" href="/assets/images/tci-group-symbol.png">
-    <title><?= h($pageTitle) ?> | TCI GROUP</title>
-    <?php if ($page === 'not-found'): ?>
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/icons/site.webmanifest">
+    <title><?= h($documentTitle) ?></title>
+    <?php if (!$isIndexable): ?>
         <meta name="robots" content="noindex,follow">
     <?php endif; ?>
     <?php if ($canonicalUrl !== null): ?>
@@ -18,30 +23,64 @@
         <link rel="alternate" hreflang="x-default" href="<?= h($alternateUrls['fr']) ?>">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="TCI GROUP">
-        <meta property="og:title" content="<?= h($pageTitle) ?> | TCI GROUP">
+        <meta property="og:title" content="<?= h($documentTitle) ?>">
         <meta property="og:description" content="<?= h($pageDescription) ?>">
         <meta property="og:url" content="<?= h($canonicalUrl) ?>">
         <meta property="og:locale" content="<?= h(['fr' => 'fr_FR', 'en' => 'en_GB', 'de' => 'de_DE'][$locale]) ?>">
+        <?php foreach ($supportedLocales as $alternateLocale): ?>
+            <?php if ($alternateLocale !== $locale): ?>
+                <meta property="og:locale:alternate" content="<?= h(['fr' => 'fr_FR', 'en' => 'en_GB', 'de' => 'de_DE'][$alternateLocale]) ?>">
+            <?php endif; ?>
+        <?php endforeach; ?>
         <meta property="og:image" content="<?= h($siteBaseUrl) ?>/assets/images/hero-hospitality.webp">
         <meta property="og:image:type" content="image/webp">
         <meta property="og:image:width" content="2000">
         <meta property="og:image:height" content="1333">
         <meta property="og:image:alt" content="<?= h(tr('home.hero_alt')) ?>">
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="<?= h($documentTitle) ?>">
+        <meta name="twitter:description" content="<?= h($pageDescription) ?>">
+        <meta name="twitter:image" content="<?= h($siteBaseUrl) ?>/assets/images/hero-hospitality.webp">
+        <meta name="twitter:image:alt" content="<?= h(tr('home.hero_alt')) ?>">
+        <?php
+        $organizationId = $siteBaseUrl . '/#organization';
+        $websiteId = $siteBaseUrl . '/#website';
+        $websiteUrl = $siteBaseUrl . route_url('home', $locale);
+        ?>
         <script type="application/ld+json"><?= json_encode([
             '@context' => 'https://schema.org',
-            '@type' => 'Organization',
-            'name' => 'TCI GROUP',
-            'slogan' => 'Excellence in Service, Everywhere.',
-            'url' => $siteBaseUrl . route_url('home', $locale),
-            'email' => 'contact@tci-group.lu',
-            'telephone' => '+352 26 12 34 56',
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => '12 Av. Pasteur',
-                'postalCode' => '2310',
-                'addressLocality' => 'Limpertsberg',
-                'addressCountry' => 'LU',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => $organizationId,
+                    'name' => 'TCI GROUP',
+                    'slogan' => 'Excellence in Service, Everywhere.',
+                    'url' => $siteBaseUrl . '/',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => $siteBaseUrl . '/assets/images/tci-group-logo.jpeg',
+                        'width' => 565,
+                        'height' => 146,
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $websiteId,
+                    'url' => $websiteUrl,
+                    'name' => 'TCI GROUP',
+                    'inLanguage' => $locale,
+                    'publisher' => ['@id' => $organizationId],
+                ],
+                [
+                    '@type' => 'WebPage',
+                    '@id' => $canonicalUrl . '#webpage',
+                    'url' => $canonicalUrl,
+                    'name' => $documentTitle,
+                    'description' => $pageDescription,
+                    'inLanguage' => $locale,
+                    'isPartOf' => ['@id' => $websiteId],
+                    'publisher' => ['@id' => $organizationId],
+                ],
             ],
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <?php endif; ?>

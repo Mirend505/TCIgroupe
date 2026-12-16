@@ -11,18 +11,19 @@
 From the project root:
 
 ```sh
-php -S 127.0.0.1:8000 -t . router.php
+php -S 127.0.0.1:8000 -t . local-router.php
 ```
 
 Open `http://127.0.0.1:8000/`. The root redirects to French; language-specific pages use `/fr/`, `/en/` and `/de/`.
 
-For local work, `TCI_BASE_URL` can remain unset; canonical/hreflang URLs and the sitemap are intentionally withheld, and `robots.txt` disallows crawling until a real origin is configured.
+For local work, `TCI_BASE_URL` can remain unset; canonical and hreflang metadata are withheld. The root `sitemap.xml` and `robots.txt` are static files containing the public origin `https://www.tcigroup.lu`.
 
 For Apache, configure the project root as the document root, enable `mod_rewrite` and `.htaccess` overrides, and set `TCI_BASE_URL` in the hosting environment (for example, `https://<official-domain>`). The root `.htaccess` blocks direct web access to the application code and project files. The host must provide HTTPS.
 
 ## Project structure
 
-- `index.php`, `.htaccess`, `router.php`, `robots.php` and `sitemap.php`: root web entry point, routing and crawl metadata.
+- `index.php`, `.htaccess` and `local-router.php`: root web entry point and routing.
+- `robots.txt` and `sitemap.xml`: static crawler rules and localized public URLs for `https://www.tcigroup.lu`.
 - `assets/`: public CSS, JavaScript, images, icons and other static assets.
 - `app/config/routes.php`: localized URL-to-page mappings.
 - `app/form-submission.php`, `app/mail.php` and `app/config/mail.php`: validated form handling and SMTP email configuration.
@@ -32,8 +33,7 @@ For Apache, configure the project root as the document root, enable `mod_rewrite
 - `app/views/pages/`: page views and the reusable service detail view.
 - `app/data/job-offers.php`: manually maintained, validated job listings; empty means no vacancies are published.
 - `assets/images/`: locally served, optimized WebP photographs and the supplied TCI GROUP wordmark and symbol.
-- `assets/icons/`: Bootstrap Icons license notice; the few icons are inline SVGs, so no remote icon font is required.
-- `sitemap.php` and `robots.php`: sitemap and crawler rules exposed at `/sitemap.xml` and `/robots.txt`.
+- `assets/icons/`: Bootstrap Icons license notice, generated TCI GROUP favicon files and the web app manifest; the few interface icons are inline SVGs, so no remote icon font is required.
 - Localized privacy and legal-notice pages are routed like the other pages; their company and hosting details are explicitly marked for confirmation.
 
 Run `composer install` to install the mail delivery dependency before using the contact or application forms.
@@ -56,7 +56,9 @@ Job listings must be real and approved before being added to `app/data/job-offer
 
 - Confirm the legal entity, registered address, registration/VAT details, publication director, official contact methods and hosting provider; complete the legal notice and privacy information.
 - Review server-log retention and the privacy notice with the selected host. No analytics, marketing cookies, external fonts or third-party image requests are included in this version, so no cookie-consent interface is currently enabled.
-- Set `TCI_BASE_URL` to the final HTTPS origin. This enables absolute canonical/hreflang metadata, structured data and the sitemap; until then crawling is intentionally disallowed.
+- Set `TCI_BASE_URL` to the final HTTPS origin. This enables absolute canonical/hreflang metadata and structured data. Update `sitemap.xml` and the `Sitemap` directive in `robots.txt` if the public domain changes.
+- Finalize and review the legal notice and privacy information before launch. These draft pages carry `noindex,follow` and are excluded from the sitemap until their official details are confirmed.
+- Confirm Apache/PHP hosting serves `.webmanifest` as `application/manifest+json`; the included `.htaccess` declares this MIME type, and the PHP development router serves the manifest directly.
 - Configure and verify the SMTP mailbox credentials and authorized sender address in the production environment; do not put credentials in the repository.
 - PHP linting and route/browser checks were previously completed with a temporary PHP 8.6 runtime. PHP 7.4 was not available for a separate runtime compatibility test; verify against the exact PHP version selected for hosting.
 - Before launch, repeat the checks on the production-like host, configure the official HTTPS origin, and complete the legal and contact details above.

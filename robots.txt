@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+Disallow: /app/
+Disallow: /vendor/
+Disallow: /local-router.php
+Disallow: /composer.json
+Disallow: /composer.lock
+Disallow: /.env
+Disallow: /.git/
+
+Sitemap: https://www.tcigroup.lu/sitemap.xml

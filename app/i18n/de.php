@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 return [
-    'meta.home_title' => 'Facility- und Hospitality-Services in Luxemburg und Europa',
+    'meta.home_title' => 'Hotel- und Facility-Services in Luxemburg',
     'meta.about_title' => 'Über TCI GROUP',
     'meta.services_title' => 'Unsere Leistungen',
     'meta.service-hospitality_title' => 'Hotel- und Hospitality-Services',

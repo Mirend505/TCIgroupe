@@ -88,10 +88,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && in_array($page, $formPag
 $seoPage = $page === 'not-found' ? 'home' : $page;
 $pageTitle = tr('meta.' . $seoPage . '_title');
 $pageDescription = tr('meta.' . $seoPage . '_description');
+$isIndexable = $page !== 'not-found' && !in_array($page, ['privacy', 'legal'], true);
+$documentTitle = stripos($pageTitle, 'TCI GROUP') === false
+    ? $pageTitle . ' | TCI GROUP'
+    : $pageTitle;
 $canonicalUrl = null;
 $alternateUrls = [];
 
-if ($page !== 'not-found' && $siteBaseUrl !== '') {
+if ($isIndexable && $siteBaseUrl !== '') {
     $canonicalUrl = $siteBaseUrl . route_url($page, $locale);
     foreach ($supportedLocales as $alternateLocale) {
         $alternateUrls[$alternateLocale] = $siteBaseUrl . route_url($page, $alternateLocale);
